@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f7f7f5" />
+  <title>기억해</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-orb orb-a"></div>
+  <div class="bg-orb orb-b"></div>
+
+  <div class="app-shell">
+    <nav class="top-nav" aria-label="주요 화면">
+      <button class="nav-tab active" data-screen="home">홈</button>
+      <button class="nav-tab" data-screen="calendar">달력</button>
+      <button class="nav-tab" data-screen="share">공유</button>
+      <button class="nav-tab" data-screen="settings">설정</button>
+    </nav>
+
+    <main class="screen active" id="home" aria-label="홈">
+      <section class="hero apple-hero">
+        <div class="hero-date" id="heroDate"></div>
+        <div class="quote-card quote-home" id="quoteCard"></div>
+        <button class="primary hero-write" id="openComposerHome">오늘 기록하기</button>
+      </section>
+
+      <section class="card today-card">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">오늘</p>
+            <h2 id="todayTitle">오늘 기록</h2>
+          </div>
+          <button class="secondary" id="openComposerToday">기록하기</button>
+        </div>
+        <div id="todayPreview" class="empty-state">아직 오늘 남긴 기억이 없어요.</div>
+      </section>
+
+      <section class="card">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">최근</p>
+            <h2>쌓인 기억</h2>
+          </div>
+          <span class="count-pill" id="memoryCount">0</span>
+        </div>
+        <div id="recentList" class="memory-list"></div>
+      </section>
+    </main>
+
+    <main class="screen" id="calendar" aria-label="달력">
+      <section class="card calendar-card">
+        <div class="calendar-head">
+          <button class="icon" id="prevMonth" aria-label="이전 달">‹</button>
+          <div>
+            <p class="eyebrow">한 달의 기억</p>
+            <h2 id="monthTitle"></h2>
+          </div>
+          <button class="icon" id="nextMonth" aria-label="다음 달">›</button>
+        </div>
+        <div class="week-row" id="weekRow"></div>
+        <div class="calendar-grid" id="calendarGrid"></div>
+      </section>
+      <section class="card detail-card">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">선택한 날</p>
+            <h2 id="selectedDateTitle"></h2>
+          </div>
+          <button class="secondary" id="openComposerSelected">기록</button>
+        </div>
+        <div id="selectedDetail" class="empty-state">날짜를 선택하면 기록이 보여요.</div>
+      </section>
+    </main>
+
+    <main class="screen" id="share" aria-label="공유">
+      <section class="card">
+        <p class="eyebrow">공유 달력</p>
+        <h1>공유 코드</h1>
+        <p class="soft-text">같은 코드를 사용하면 같은 달력으로 묶을 수 있어요.</p>
+        <div class="share-box">
+          <label>내 공유 코드</label>
+          <div class="code-row">
+            <input id="albumCode" type="text" maxlength="18" />
+            <button class="secondary" id="newCodeBtn">새 코드</button>
+          </div>
+          <button class="primary full" id="saveCodeBtn">코드 저장</button>
+        </div>
+      </section>
+      <section class="card mini-guide">
+        <h2>실시간 공유</h2>
+        <p>현재는 이 기기에 저장됩니다. Firebase 연결 후 친구의 기록까지 같은 달력에서 볼 수 있어요.</p>
+      </section>
+    </main>
+
+    <main class="screen" id="settings" aria-label="설정">
+      <section class="card">
+        <p class="eyebrow">설정</p>
+        <h1>보기 좋은 방식으로</h1>
+
+        <div class="setting-block profile-setting">
+          <h2>프로필</h2>
+          <p class="soft-text">이 기기에서 보이는 이름과 사진을 설정할 수 있어요.</p>
+          <div class="profile-editor">
+            <button class="profile-avatar" id="profileAvatarBtn" aria-label="프로필 사진 변경">
+              <img id="profileAvatarPreview" alt="프로필 사진" hidden />
+              <span id="profileInitial">나</span>
+            </button>
+            <div class="profile-fields">
+              <label class="field-label compact" for="profileNameInput">이름</label>
+              <input id="profileNameInput" class="text-field" type="text" maxlength="16" placeholder="이름을 입력하세요" />
+              <div class="action-row compact-row">
+                <button class="secondary full" id="saveProfileBtn">프로필 저장</button>
+                <button class="secondary full" id="removeProfilePhotoBtn">사진 제거</button>
+              </div>
+            </div>
+          </div>
+          <input id="profilePhotoInput" type="file" accept="image/*" hidden />
+        </div>
+
+        <div class="setting-block">
+          <h2>테마</h2>
+          <div class="segmented" id="themeOptions">
+            <button data-theme="clean">기본</button>
+            <button data-theme="polaroid">폴라로이드</button>
+            <button data-theme="dark">다크</button>
+          </div>
+        </div>
+
+        <div class="setting-block">
+          <h2>폰트</h2>
+          <div class="segmented" id="fontOptions">
+            <button data-font="system">Apple</button>
+            <button data-font="pretendard">Pretendard</button>
+            <button data-font="suit">SUIT</button>
+            <button data-font="noto">Noto Sans</button>
+          </div>
+        </div>
+
+        <div class="setting-line">
+          <div>
+            <h2>오늘의 문장</h2>
+            <p>홈 화면에 작은 문장을 표시합니다.</p>
+          </div>
+          <label class="switch"><input type="checkbox" id="quoteToggle" checked><span></span></label>
+        </div>
+
+        <div class="setting-line">
+          <div>
+            <h2>폴라로이드 효과</h2>
+            <p>사진에 흰 여백과 그림자를 더합니다.</p>
+          </div>
+          <label class="switch"><input type="checkbox" id="polaroidToggle"><span></span></label>
+        </div>
+
+        <div class="setting-block">
+          <h2>백업 · 복원</h2>
+          <p class="soft-text">기록을 파일로 백업해 두거나, 백업 파일로 다시 복원할 수 있어요.</p>
+          <div class="action-row">
+            <button class="secondary full" id="exportBtn">백업 파일 만들기</button>
+            <button class="secondary full" id="importBtn">백업 파일 불러오기</button>
+          </div>
+          <input id="importFile" type="file" accept="application/json,.json" hidden />
+        </div>
+
+        <button class="danger full" id="clearBtn">이 기기의 기록 모두 삭제</button>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="composerBackdrop" aria-hidden="true">
+    <section class="composer" role="dialog" aria-modal="true" aria-labelledby="composerTitle">
+      <div class="composer-head">
+        <div>
+          <p class="eyebrow">기억 남기기</p>
+          <h2 id="composerTitle">오늘의 기록</h2>
+        </div>
+        <button class="icon" id="closeComposer" aria-label="닫기">×</button>
+      </div>
+
+      <label class="field-label" for="memoryDate">날짜</label>
+      <input id="memoryDate" class="text-field" type="date" />
+
+      <label class="field-label">사진</label>
+      <div class="photo-zone">
+        <input id="photoInput" type="file" accept="image/*" multiple hidden />
+        <button class="photo-add" id="photoAddBtn">사진 선택<br><span>1장 이상, 최대 3장</span></button>
+        <div class="photo-preview" id="photoPreview"></div>
+      </div>
+
+      <label class="field-label">기분</label>
+      <div class="mood-grid" id="moodGrid"></div>
+
+      <label class="field-label" for="noteInput">오늘의 기록</label>
+      <textarea id="noteInput" class="text-area" placeholder="비워두어도 괜찮아요."></textarea>
+
+      <label class="field-label" for="menuInput">그날 메뉴</label>
+      <input id="menuInput" class="text-field" type="text" placeholder="비워두어도 괜찮아요." />
+
+      <label class="field-label" for="placeInput">장소</label>
+      <input id="placeInput" class="text-field" type="text" placeholder="비워두어도 괜찮아요." />
+
+      <button class="primary full save" id="saveMemoryBtn">저장하기</button>
+    </section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="firebase.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

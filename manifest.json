@@ -1,0 +1,9 @@
+{
+  "name": "기억해",
+  "short_name": "기억해",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#f6f6f4",
+  "theme_color": "#f6f6f4",
+  "icons": []
+}
